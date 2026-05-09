@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tecnolotech | Soluciones IT desde Monterrey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+        :root {
+            --neon-blue: #00f2ff;
+            --dark-bg: #0a0b10;
+            --card-bg: #161b22;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: #e6edf3;
+            overflow-x: hidden;
+        }
+
+        .neon-text {
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+        }
+
+        .neon-border {
+            border: 1px solid rgba(0, 242, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .neon-border:hover {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.2);
+        }
+
+        .glass {
+            background: rgba(22, 27, 34, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .hero-gradient {
+            background: radial-gradient(circle at 50% 50%, rgba(0, 242, 255, 0.1) 0%, rgba(10, 11, 16, 0) 70%);
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Estilos para el menú móvil */
+        #mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        #mobile-menu.open {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegación -->
+    <nav class="fixed w-full z-50 glass border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-extrabold tracking-tighter">
+                TECNOLO<span class="neon-text">TECH</span>
+            </div>
+            <!-- Menú Desktop -->
+            <div class="hidden md:flex space-x-8 text-sm font-medium uppercase tracking-widest">
+                <a href="#inicio" class="hover:text-[var(--neon-blue)] transition-colors">Inicio</a>
+                <a href="#nosotros" class="hover:text-[var(--neon-blue)] transition-colors">Nosotros</a>
+                <a href="#servicios" class="hover:text-[var(--neon-blue)] transition-colors">Servicios</a>
+                <a href="#contacto" class="hover:text-[var(--neon-blue)] transition-colors">Contacto</a>
+            </div>
+            <!-- Botón Hamburguesa -->
+            <button class="md:hidden text-2xl text-[var(--neon-blue)]" id="menu-open">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Menú Móvil Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-[var(--dark-bg)] flex flex-col items-center justify-center space-y-8 md:hidden">
+        <button id="menu-close" class="absolute top-6 right-6 text-3xl text-[var(--neon-blue)]">
+            <i class="fas fa-times"></i>
+        </button>
+        <a href="#inicio" class="mobile-link text-2xl font-bold uppercase tracking-widest">Inicio</a>
+        <a href="#nosotros" class="mobile-link text-2xl font-bold uppercase tracking-widest">Nosotros</a>
+        <a href="#servicios" class="mobile-link text-2xl font-bold uppercase tracking-widest">Servicios</a>
+        <a href="#contacto" class="mobile-link text-2xl font-bold uppercase tracking-widest">Contacto</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative min-h-screen flex items-center pt-28 pb-12 hero-gradient">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="reveal order-2 md:order-1">
+                <h2 class="text-[var(--neon-blue)] font-semibold mb-4 tracking-[0.3em] uppercase text-sm md:text-base">Innovación Regiomontana</h2>
+                <h1 class="text-4xl md:text-7xl font-extrabold leading-tight mb-6">
+                    Soluciones IT <br> que escalan tu <span class="neon-text underline">Potencial</span>
+                </h1>
+                <p class="text-gray-400 text-base md:text-lg mb-8 max-w-lg">
+                    Impulsamos la infraestructura digital de tu empresa con la frescura y el talento de la nueva generación tecnológica en Monterrey.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#contacto" class="px-8 py-4 bg-[var(--neon-blue)] text-center text-black font-bold rounded-full hover:shadow-[0_0_25px_rgba(0,242,255,0.6)] transition-all">
+                        Iniciar Proyecto
+                    </a>
+                    <a href="#servicios" class="px-8 py-4 border border-white/20 text-center rounded-full hover:bg-white/5 transition-all">
+                        Ver Servicios
+                    </a>
+                </div>
+            </div>
+            <div class="reveal order-1 md:order-2 animate-float relative">
+                <div class="w-full h-[300px] md:h-[450px] neon-border rounded-2xl overflow-hidden relative group">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" 
+                         alt="Tecnología Avanzada" 
+                         class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[var(--dark-bg)] to-transparent opacity-60"></div>
+                </div>
+                <!-- Badge Flotante -->
+                <div class="absolute -bottom-4 md:-bottom-6 -left-4 md:-left-6 glass p-4 md:p-6 rounded-xl neon-border">
+                    <p class="text-xs md:text-sm font-bold tracking-tighter">EST. 2024</p>
+                    <p class="text-[10px] md:text-xs text-gray-400 uppercase">Monterrey, NL</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nosotros Section -->
+    <section id="nosotros" class="py-20 md:py-24 bg-white/[0.02]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
+                <div class="reveal">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                         alt="Equipo Tecnolotech" 
+                         class="rounded-3xl neon-border grayscale w-full">
+                </div>
+                <div class="reveal">
+                    <h2 class="text-3xl font-bold mb-6">De estudiantes para <span class="neon-text">Líderes</span></h2>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Nacidos en las aulas de las mejores universidades de Monterrey, **Tecnolotech** surge con la misión de democratizar el soporte técnico de alta gama. 
+                    </p>
+                    <p class="text-gray-400 mb-8 leading-relaxed">
+                        Entendemos los retos actuales de la industria porque somos parte de la evolución digital. Combinamos la agilidad estudiantil con estándares internacionales de calidad.
+                    </p>
+                    <div class="grid grid-cols-2 gap-8">
+                        <div>
+                            <p class="text-3xl font-bold neon-text">100%</p>
+                            <p class="text-xs uppercase tracking-widest text-gray-500">Compromiso</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-bold neon-text">24/7</p>
+                            <p class="text-xs uppercase tracking-widest text-gray-500">Soporte Activo</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios Section -->
+    <section id="servicios" class="py-20 md:py-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl font-extrabold mb-4">Nuestra <span class="neon-text">Expertise</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Soluciones especializadas diseñadas para mantener la continuidad de tu negocio sin fricciones.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Servicio 1 -->
+                <div class="p-8 rounded-3xl glass neon-border reveal">
+                    <div class="w-14 h-14 bg-[var(--neon-blue)]/10 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-headset text-[var(--neon-blue)] text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Service Desk</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Gestión centralizada de incidentes con tiempos de respuesta récord. Resolvemos tus problemas antes de que afecten tu productividad.
+                    </p>
+                    <ul class="text-xs text-gray-500 space-y-2">
+                        <li><i class="fas fa-check text-[var(--neon-blue)] mr-2"></i> Remoto 24/7</li>
+                        <li><i class="fas fa-check text-[var(--neon-blue)] mr-2"></i> Gestión de Tickets</li>
+                        <li><i class="fas fa-check text-[var(--neon-blue)] mr-2"></i> SLA Garantizado</li>
+                    </ul>
+                </div>
+
+                <!-- Servicio 2 -->
+                <div class="p-8 rounded-3xl glass neon-border reveal" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 bg-[var(--neon-blue)]/10 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-database text-[var(--neon-blue)] text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Soporte SAP</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Consultoría y soporte técnico especializado para entornos SAP. Optimizamos tu ERP para un rendimiento empresarial superior.
+                    </p>
+                    <ul class="text-xs text-gray-500 space-y-2">
+                        <li><i class="fas fa-check text-[var(--neon-blue)] mr-2"></i> SAP Basis & Security</li>
+                        <li><i class="fas fa-check text-[var(--neon-blue)] mr-2"></i> Mantenimiento Correctivo</li>
+                        <li><i class="fas fa-check text-[var(--neon-blue)] mr-2"></i> Actualizaciones</li>
+                    </ul>
+                </div>
+
+                <!-- Servicio 3 -->
+                <div class="p-8 rounded-3xl glass neon-border reveal" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 bg-[var(--neon-blue)]/10 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-tools text-[var(--neon-blue)] text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Soporte Técnico en Sitio</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Presencia física inmediata en Monterrey y área metropolitana. Expertos listos para resolver retos de hardware y red.
+                    </p>
+                    <ul class="text-xs text-gray-500 space-y-2">
+                        <li><i class="fas fa-check text-[var(--neon-blue)] mr-2"></i> Mantenimiento Físico</li>
+                        <li><i class="fas fa-check text-[var(--neon-blue)] mr-2"></i> Cableado Estructurado</li>
+                        <li><i class="fas fa-check text-[var(--neon-blue)] mr-2"></i> Configuración de Equipos</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto Section -->
+    <section id="contacto" class="py-20 md:py-24 bg-white/[0.02]">
+        <div class="max-w-4xl mx-auto px-6 reveal">
+            <div class="glass p-8 md:p-16 rounded-[2rem] md:rounded-[3rem] neon-border">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold mb-2">¿Listo para dar el <span class="neon-text">Siguiente Paso</span>?</h2>
+                    <p class="text-gray-500">Cuéntanos tu reto y te daremos una solución a medida.</p>
+                </div>
+                
+                <form id="contact-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-xs uppercase tracking-widest text-gray-400 font-bold ml-1">Nombre</label>
+                            <input type="text" required placeholder="Ej. Juan Pérez" class="w-full bg-[#1c2128] border border-white/10 rounded-xl px-5 py-4 focus:outline-none focus:border-[var(--neon-blue)] transition-all text-sm">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs uppercase tracking-widest text-gray-400 font-bold ml-1">Correo</label>
+                            <input type="email" required placeholder="juan@empresa.com" class="w-full bg-[#1c2128] border border-white/10 rounded-xl px-5 py-4 focus:outline-none focus:border-[var(--neon-blue)] transition-all text-sm">
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs uppercase tracking-widest text-gray-400 font-bold ml-1">Servicio de Interés</label>
+                        <select class="w-full bg-[#1c2128] border border-white/10 rounded-xl px-5 py-4 focus:outline-none focus:border-[var(--neon-blue)] transition-all text-sm appearance-none">
+                            <option>Service Desk</option>
+                            <option>Soporte SAP</option>
+                            <option>Soporte Técnico en Sitio</option>
+                            <option>Otro</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs uppercase tracking-widest text-gray-400 font-bold ml-1">Mensaje</label>
+                        <textarea rows="4" placeholder="¿Cómo podemos ayudarte?" class="w-full bg-[#1c2128] border border-white/10 rounded-xl px-5 py-4 focus:outline-none focus:border-[var(--neon-blue)] transition-all text-sm"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-4 bg-[var(--neon-blue)] text-black font-extrabold rounded-xl hover:shadow-[0_0_20px_rgba(0,242,255,0.4)] transition-all uppercase tracking-widest">
+                        Enviar Mensaje
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="text-2xl font-extrabold mb-6 tracking-tighter">
+                TECNOLO<span class="neon-text">TECH</span>
+            </div>
+            <div class="flex justify-center space-x-6 mb-8 text-gray-500">
+                <a href="#" class="hover:text-[var(--neon-blue)] text-xl"><i class="fab fa-linkedin"></i></a>
+                <a href="#" class="hover:text-[var(--neon-blue)] text-xl"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-[var(--neon-blue)] text-xl"><i class="fab fa-twitter"></i></a>
+            </div>
+            <p class="text-[10px] md:text-xs text-gray-600 uppercase tracking-widest px-4 leading-loose">&copy; 2024 Tecnolotech Monterrey. Hecho con <i class="fas fa-bolt text-[var(--neon-blue)]"></i> por estudiantes universitarios.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Animación de revelación al hacer scroll
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+        reveal();
+
+        // Control del menú móvil
+        const menuOpen = document.getElementById('menu-open');
+        const menuClose = document.getElementById('menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('open');
+            document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : 'auto';
+        }
+
+        menuOpen.addEventListener('click', toggleMenu);
+        menuClose.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', toggleMenu);
+        });
+
+        // Manejo del formulario
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            btn.innerHTML = 'Enviando... <i class="fas fa-spinner fa-spin ml-2"></i>';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = '¡Mensaje Recibido! <i class="fas fa-check ml-2"></i>';
+                btn.style.backgroundColor = '#10b981'; // Green
+                e.target.reset();
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
